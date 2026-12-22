@@ -289,7 +289,7 @@ class HTTPDigestAuth(AuthBase):
             if (seek := getattr(r.request.body, "seek", None)) is not None:
                 seek(self._thread_local.pos)
         s_auth = r.headers.get("www-authenticate", "")
-        digest_match = re.match(r"\\s*Digest(?:\\s|$)", s_auth, flags=re.IGNORECASE)
+        digest_match = re.match(r"\s*Digest(?:\s|$)", s_auth, flags=re.IGNORECASE)
 
         if digest_match is not None and self._thread_local.num_401_calls < 2:
             self._thread_local.num_401_calls += 1
